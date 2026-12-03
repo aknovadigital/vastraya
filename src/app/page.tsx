@@ -1,123 +1,90 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties, type PointerEvent } from "react";
 
-const collections = [
-  { number: "01", name: "The Silk Edit", detail: "Luminous weaves · Occasion", image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1200&q=90" },
-  { number: "02", name: "The Print Studio", detail: "Modern motifs · Everyday", image: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=1200&q=90" },
-  { number: "03", name: "The Heirloom Edit", detail: "Crafted details · Celebration", image: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=1200&q=90" },
+const rooms = [
+  { id: "01", name: "THE SILK ROOM", title: ["A little drama.", "A lasting impression."], note: "Fluid silk, luminous surfaces and occasion-worthy colour.", image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1600&q=90" },
+  { id: "02", name: "THE PRINT ROOM", title: ["Colour with", "a point of view."], note: "Expressive motifs, unexpected pairings and everyday statements.", image: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=1600&q=90" },
+  { id: "03", name: "THE OCCASION ROOM", title: ["For the moments", "that stay."], note: "Intricate details and heirloom moods, made for celebration.", image: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=1600&q=90" },
 ];
-
-const products = [
-  { name: "Gulnaar — The Rose Edit", code: "VS · 001", type: "Woven silk saree", price: "Enquire for price", image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=900&q=90", label: "SIGNATURE" },
-  { name: "Mehr — Garden in Bloom", code: "VS · 014", type: "Printed statement saree", price: "Enquire for price", image: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=900&q=90", label: "NEW SEASON" },
-  { name: "Noor — Evening Heirloom", code: "VS · 028", type: "Embroidered occasion wear", price: "Enquire for price", image: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=900&q=90", label: "CURATED" },
-  { name: "Aabha — Soft Poetry", code: "VS · 036", type: "Lightweight everyday drape", price: "Enquire for price", image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=900&q=90", label: "FAVOURITE" },
+const pieces = [
+  { id: "V/001", name: "Gulnaar", detail: "Woven silk · Rose", image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=900&q=90" },
+  { id: "V/014", name: "Mehr", detail: "Printed textile · Garden", image: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=900&q=90" },
+  { id: "V/028", name: "Noor", detail: "Occasion wear · Embellished", image: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=900&q=90" },
 ];
 
 export default function Home() {
+  const [room, setRoom] = useState(0);
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeAudience, setActiveAudience] = useState<"retail" | "wholesale">("retail");
-  const [cartCount, setCartCount] = useState(0);
+  const active = rooms[room];
+  function moveScene(event: PointerEvent<HTMLElement>) {
+    if (event.pointerType === "touch") return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    setTilt({ x: ((event.clientY - rect.top) / rect.height - 0.5) * -9, y: ((event.clientX - rect.left) / rect.width - 0.5) * 12 });
+  }
+  const sceneStyle = { "--tilt-x": tilt.x + "deg", "--tilt-y": tilt.y + "deg" } as CSSProperties;
 
   return (
-    <main className="immersive-site">
-      <div className="topline"><span>AN EXPRESSION OF INDIAN TEXTILES</span><span className="topline-center">SURAT · INDIA</span><span>WHOLESALE ENQUIRIES OPEN</span></div>
-      <header className="lux-header">
-        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? "CLOSE" : "MENU"} <span>{menuOpen ? "−" : "+"}</span></button>
-        <a className="lux-logo" href="#" aria-label="Vastraya home">VASTRAYA<span className="logo-dot">✳</span><small>THE TEXTILE ATELIER</small></a>
-        <nav className={menuOpen ? "lux-nav nav-open" : "lux-nav"}>
-          <a href="#collections" onClick={() => setMenuOpen(false)}>Collections</a>
-          <a href="#world" onClick={() => setMenuOpen(false)}>Our world</a>
-          <a href="#edit" onClick={() => setMenuOpen(false)}>The edit</a>
-          <a href="#connect" onClick={() => setMenuOpen(false)}>Connect</a>
+    <main className="atelier">
+      <header className="atelier-header">
+        <a className="wordmark" href="#">V<span>A</span>STRAYA<small>TEXTILE CULTURE / SURAT</small></a>
+        <button className="nav-trigger" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen}>{menuOpen ? "CLOSE −" : "INDEX +"}</button>
+        <nav className={menuOpen ? "atelier-nav is-open" : "atelier-nav"}>
+          <a href="#rooms" onClick={() => setMenuOpen(false)}>THE ROOMS</a><a href="#archive" onClick={() => setMenuOpen(false)}>THE ARCHIVE</a><a href="#trade" onClick={() => setMenuOpen(false)}>TRADE / WHOLESALE</a>
         </nav>
-        <div className="lux-actions"><a href="#edit" className="search-action">DISCOVER</a><a href="#cart" className="bag-action" aria-label="Shopping bag">BAG <span>{cartCount.toString().padStart(2, "0")}</span></a></div>
+        <a className="header-contact" href="#trade">LET'S TALK <span>↗</span></a>
       </header>
 
-      <section className="cinema-hero" aria-label="VASTRAYA cinematic textile introduction">
-        <div className="hero-grain" />
-        <div className="hero-orbit orbit-one" /><div className="hero-orbit orbit-two" />
-        <div className="fabric-stage">
-          <div className="fabric-image fabric-back" />
-          <div className="fabric-image fabric-front" />
-          <div className="fabric-glow" />
+      <section className="loom-hero" onPointerMove={moveScene} onPointerLeave={() => setTilt({ x: 0, y: 0 })}>
+        <div className="hero-grid-lines" />
+        <div className="hero-index"><span>INDEPENDENT TEXTILE HOUSE</span><span>21°10' N / 72°50' E</span></div>
+        <div className="hero-heading">
+          <p className="eyebrow"><i /> A NEW LANGUAGE OF INDIAN TEXTILES</p>
+          <h1>THREADS<br />OF <em>IDENTITY.</em></h1>
+          <p className="hero-deck">A textile world shaped in Surat.<br />Made to be explored, touched and remembered.</p>
+          <a className="outline-link" href="#rooms">STEP INSIDE <span>↓</span></a>
         </div>
-        <div className="hero-copy-block">
-          <p className="micro-label"><span /> THE ART OF THE DRAPE <span /></p>
-          <h1>Where fabric<br />becomes <em>feeling.</em></h1>
-          <p className="hero-intro">A living expression of Indian textiles. Discover a world of colour, craft and contemporary heirlooms, thoughtfully brought together in Surat.</p>
-          <div className="hero-actions">
-            <a href="#collections" className="gold-button">ENTER THE COLLECTION <span>↗</span></a>
-            <a href="#world" className="quiet-link">THE VASTRAYA STORY <span>↓</span></a>
-          </div>
+        <div className="loom-art" style={sceneStyle} aria-label="Abstract three-dimensional textile sculpture">
+          <div className="loom-shadow" /><div className="loom-ring ring-a" /><div className="loom-ring ring-b" />
+          <div className="cloth-fold fold-one" /><div className="cloth-fold fold-two" /><div className="cloth-fold fold-three" />
+          <div className="cloth-thread thread-one" /><div className="cloth-thread thread-two" />
+          <div className="loom-caption"><span>FIG. 001</span><span>FORM STUDY / SILK</span></div>
         </div>
-        <div className="hero-side-note"><span>EST. IN SURAT</span><i /> <span>CRAFT · COLOUR · CULTURE</span></div>
-        <div className="hero-bottom"><span>01 — 03</span><div className="hero-progress"><i /></div><span>SCROLL TO EXPLORE</span></div>
-        <div className="hero-seal">V<br /><span>✳</span><br />S</div>
+        <div className="hero-footer"><span>VASTRAYA / VOL. 01</span><span>SCROLL TO MOVE THROUGH OUR WORLD</span><span>EST. SURAT, INDIA</span></div>
+        <div className="hero-vertical">FABRIC IS OUR FIRST LANGUAGE</div>
       </section>
 
-      <section className="manifesto" id="world">
-        <p className="micro-label dark-label">A DIFFERENT KIND OF TEXTILE HOUSE</p>
-        <h2>Not simply worn.<br /><em>Remembered.</em></h2>
-        <p>Every thread holds a detail. Every drape carries a mood. We bring together the many expressions of Indian textile craft for those who see beauty in the way things are made.</p>
-        <span className="manifesto-mark">VASTRAYA — 01 / THE ATELIER</span>
-      </section>
+      <section className="intro-strip"><span className="intro-number">01 / OUR POINT OF VIEW</span><p>We don't believe in ordinary fabric.<br /><em>We believe in what it can become.</em></p><span className="intro-aside">A CURATED UNIVERSE OF<br />INDIAN TEXTILE EXPRESSION.</span></section>
 
-      <section className="collection-experience" id="collections">
-        <div className="section-topline"><span>01 / EXPLORE THE WORLD</span><span>CURATED IN SURAT</span></div>
-        <div className="section-title-row"><h2>Collections<br /><em>with character.</em></h2><p>Three expressions. Countless ways to make them your own. Explore our edits, curated for the moments that matter.</p></div>
-        <div className="collection-immersive-grid">
-          {collections.map((item) => <a className="immersive-card" href="#edit" key={item.number}>
-            <div className="immersive-card-image"><img src={item.image} alt={item.name} loading="lazy" /><div className="card-image-shade" /><span className="collection-number">{item.number}</span><span className="card-explore">EXPLORE ↗</span></div>
-            <div className="immersive-card-caption"><div><h3>{item.name}</h3><p>{item.detail}</p></div><span>↗</span></div>
-          </a>)}
+      <section className="rooms-section" id="rooms">
+        <div className="rooms-top"><span>02 / ENTER THE COLLECTIONS</span><span>SELECT A ROOM TO EXPLORE</span></div>
+        <div className="room-selector" role="tablist" aria-label="Textile collection rooms">
+          {rooms.map((item, index) => <button key={item.id} className={room === index ? "room-tab selected" : "room-tab"} onClick={() => setRoom(index)} role="tab" aria-selected={room === index}><span>{item.id}</span>{item.name}<i>↗</i></button>)}
+        </div>
+        <div className="room-stage">
+          <div className="room-image" style={{ backgroundImage: "url(" + active.image + ")" }} /><div className="room-veil" />
+          <div className="room-copy" key={active.id}><span className="room-kicker">CURATED ENVIRONMENT / {active.id}</span><h2>{active.title.map(line => <span key={line}>{line}</span>)}</h2><p>{active.note}</p><a href="#archive" className="room-link">VIEW THE EDIT <span>↗</span></a></div>
+          <div className="room-coordinate">SURAT / INDIA<br />TEXTILE STUDIES</div><div className="room-counter">{active.id}<span> / 03</span></div>
         </div>
       </section>
 
-      <section className="interlude">
-        <div className="interlude-image" />
-        <div className="interlude-copy"><p className="micro-label">THE BEAUTY IS IN THE DETAIL</p><h2>Made to move.<br /><em>Made to matter.</em></h2><p>From a quiet everyday moment to a celebration that stays with you, discover textiles that feel as special as the stories they become part of.</p><a href="#edit" className="quiet-link">DISCOVER THE EDIT <span>↗</span></a></div>
-        <span className="interlude-index">02 / THE ART OF DETAIL</span>
-      </section>
-
-      <section className="product-edit" id="edit">
-        <div className="section-topline"><span>02 / THE VASTRAYA EDIT</span><span>SELECTED PIECES</span></div>
-        <div className="section-title-row"><h2>Considered.<br /><em>Collected.</em></h2><p>Meet a few of our current favourites. Ask us about availability, variations and the complete collection.</p></div>
-        <div className="product-immersive-grid">
-          {products.map((item) => <article className="immersive-product" key={item.code}>
-            <a href="#connect" className="product-visual"><img src={item.image} alt={item.name} loading="lazy" /><span className="product-label">{item.label}</span><span className="product-plus">↗</span></a>
-            <div className="product-info"><div><p>{item.code}</p><h3>{item.name}</h3><span>{item.type}</span></div><button onClick={() => setCartCount((count) => count + 1)} aria-label={"Add " + item.name + " to enquiry bag"}>＋</button></div>
-            <div className="product-price">{item.price}</div>
-          </article>)}
+      <section className="archive-section" id="archive">
+        <div className="archive-heading"><div><span className="eyebrow">03 / OBJECTS OF INTEREST</span><h2>The <em>archive.</em></h2></div><p>A changing selection from our textile universe. Product details, colours and availability are confirmed with our team.</p></div>
+        <div className="archive-grid">
+          {pieces.map((piece, index) => <article className={"archive-piece piece-" + (index + 1)} key={piece.id}><a className="piece-image" href="#trade"><img src={piece.image} alt={piece.name} loading="lazy" /><span className="piece-view">INSPECT OBJECT ↗</span><span className="piece-number">{piece.id}</span></a><div className="piece-meta"><div><span>{piece.detail}</span><h3>{piece.name}</h3></div><a href="#trade" aria-label={"Enquire about " + piece.name}>↗</a></div></article>)}
         </div>
-        <p className="edit-footnote">DEMO COLLECTION · PRODUCT DETAILS AND PRICING WILL BE CONNECTED TO THE LIVE CATALOGUE</p>
+        <div className="archive-note"><span>END OF CURRENT SELECTION</span><span>NEW PIECES ADDED REGULARLY ↗</span></div>
       </section>
 
-      <section className="audience-section" id="connect">
-        <div className="audience-backdrop" />
-        <div className="audience-content">
-          <p className="micro-label">TWO WAYS TO DISCOVER VASTRAYA</p>
-          <h2>Find your way<br />into <em>our world.</em></h2>
-          <div className="audience-switch" role="tablist" aria-label="Choose your shopping experience">
-            <button className={activeAudience === "retail" ? "active" : ""} onClick={() => setActiveAudience("retail")} role="tab" aria-selected={activeAudience === "retail"}>FOR YOURSELF</button>
-            <button className={activeAudience === "wholesale" ? "active" : ""} onClick={() => setActiveAudience("wholesale")} role="tab" aria-selected={activeAudience === "wholesale"}>FOR YOUR BUSINESS</button>
-          </div>
-          {activeAudience === "retail" ? <div className="audience-panel"><h3>Something beautiful, just for you.</h3><p>Explore individual pieces, discover the details and find a drape that feels like yours.</p><a className="gold-button" href="#edit">EXPLORE THE EDIT ↗</a></div> : <div className="audience-panel"><h3>Let's build something together.</h3><p>For boutiques, retailers and resellers. Request our catalogue, discuss bulk selections and connect with our Surat team.</p><a className="gold-button" href="mailto:hello@vastraya.in?subject=VASTRAYA%20Wholesale%20Enquiry">START A WHOLESALE ENQUIRY ↗</a></div>}
+      <section className="trade-section" id="trade">
+        <div className="trade-left"><span className="eyebrow">04 / FOR THE CURIOUS & THE COMMERCIAL</span><h2>One textile house.<br /><em>Many possibilities.</em></h2><p>Shopping for yourself or sourcing for your business? Tell us what you have in mind. Our Surat team will help you find the right collection and next step.</p></div>
+        <div className="trade-options">
+          <a href="mailto:hello@vastraya.in?subject=VASTRAYA%20Collection%20Enquiry" className="trade-option"><span>01 / PERSONAL</span><strong>Discover for yourself</strong><small>Individual selections · Collection enquiries</small><i>↗</i></a>
+          <a href="mailto:hello@vastraya.in?subject=VASTRAYA%20Wholesale%20Enquiry" className="trade-option"><span>02 / BUSINESS</span><strong>Source for your business</strong><small>Wholesale · Bulk orders · Retail partners</small><i>↗</i></a>
         </div>
-        <span className="audience-note">03 / YOUR VASTRAYA JOURNEY</span>
       </section>
-
-      <section className="closing-note">
-        <span className="closing-star">✳</span><p>VASTRAYA · TEXTILES FROM SURAT</p><h2>The story<br />continues <em>with you.</em></h2><a href="#collections" className="quiet-link">BACK TO THE BEGINNING ↑</a>
-      </section>
-
-      <footer className="lux-footer">
-        <a className="lux-logo footer-logo" href="#">VASTRAYA<span className="logo-dot">✳</span><small>THE TEXTILE ATELIER</small></a>
-        <p>Celebrating the many expressions of Indian textiles.</p>
-        <div className="footer-links"><a href="#collections">COLLECTIONS</a><a href="#world">OUR WORLD</a><a href="#connect">CONTACT</a></div>
-        <span className="footer-copy">© 2026 VASTRAYA · A CONCEPT BY AKNOVA DIGITAL</span>
-      </footer>
+      <footer className="atelier-footer"><a className="footer-wordmark" href="#">VASTRAYA<span>®</span></a><span>TEXTILE CULTURE / SURAT, INDIA</span><span>AN AKNOVA DIGITAL CONCEPT</span><a href="#">BACK TO TOP ↑</a></footer>
     </main>
   );
 }
