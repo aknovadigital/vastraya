@@ -14,16 +14,16 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "VASTRAYA | Premium Indian Textiles from Surat",
+    default: "VASTRAYA — The Thread That Becomes a World",
     template: "%s | VASTRAYA",
   },
   description:
-    "Discover thoughtfully curated sarees and Indian textiles from VASTRAYA, Surat. Explore collections and enquire about wholesale partnerships.",
+    "Enter VASTRAYA, an experimental textile world from Surat. Explore the threads, patterns and collections behind Indian textile culture.",
   applicationName: "VASTRAYA",
   openGraph: {
     title: "VASTRAYA | Premium Indian Textiles from Surat",
     description:
-      "A considered collection of sarees and Indian textiles. Wholesale enquiries welcome.",
+      "A new dimension of Indian textile culture. Follow the thread into the VASTRAYA world.",
     siteName: "VASTRAYA",
     type: "website",
   },
