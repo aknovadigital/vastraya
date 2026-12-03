@@ -1,29 +1,16 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: {
-    default: "VASTRAYA — The Thread That Becomes a World",
-    template: "%s | VASTRAYA",
-  },
-  description:
-    "Enter VASTRAYA, an experimental textile world from Surat. Explore the threads, patterns and collections behind Indian textile culture.",
+  title: { default: "VASTRAYA — The Art of Indian Textiles", template: "%s | VASTRAYA" },
+  description: "Discover the art of Indian textiles at VASTRAYA, a contemporary textile house from Surat. Explore sarees, fabrics, craftsmanship and wholesale collections.",
   applicationName: "VASTRAYA",
   openGraph: {
-    title: "VASTRAYA | Premium Indian Textiles from Surat",
-    description:
-      "A new dimension of Indian textile culture. Follow the thread into the VASTRAYA world.",
+    title: "VASTRAYA | The Art of Indian Textiles",
+    description: "Rooted in craft. Open to the world. Discover contemporary Indian textiles from Surat.",
     siteName: "VASTRAYA",
     type: "website",
   },
@@ -31,10 +18,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
+    <html lang="en" className={`${geistSans.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
